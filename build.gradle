@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group = 'gs.submission'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 서버 환경과 동일한 JUnit 5 버전 설정
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        // 결과 출력을 위한 설정
+        events "passed", "skipped", "failed"
+    }
+}
+
+// 빌드 결과물을 위한 설정 (Java 17 권장)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
